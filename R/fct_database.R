@@ -30,10 +30,12 @@ get_db_connection <- function() {
 
   message("Connecting to DuckDB: ", db_path)
 
+  # DuckDB overflow spills into tempdir
   con <- DBI::dbConnect(
     duckdb::duckdb(),
     dbdir = db_path,
-    read_only = TRUE
+    read_only = TRUE,
+    config = list(temp_directory = file.path(tempdir(), "duckdb"))
   )
 
   # Verify the database has the expected tables

@@ -1,3 +1,12 @@
+# caulobrowser 0.13.0
+
+- Adds the new CauloBrowser logo, drawn by Frank Santoriello.
+- Groups the Gene Browser results into a single accordion and replaces the
+  search `wellPanel()` with a bslib card, removing the custom CSS they needed.
+- DuckDB now spills large queries to the session temp directory instead of
+  next to the database file, so it works when the database is on a read-only
+  mount.
+
 # caulobrowser 0.12.0
 
 - CauloChat's LLM backend is now configurable with the `CAULOCHAT_PROVIDER`,
