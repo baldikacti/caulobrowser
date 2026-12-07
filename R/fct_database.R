@@ -30,7 +30,7 @@ get_db_connection <- function() {
 
   message("Connecting to DuckDB: ", db_path)
 
-  # DucDB overflow spills into tempdir
+  # DuckDB overflow spills into tempdir
   con <- DBI::dbConnect(
     duckdb::duckdb(),
     dbdir = db_path,
