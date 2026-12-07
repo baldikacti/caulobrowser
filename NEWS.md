@@ -1,3 +1,7 @@
+# caulobrowser 0.13.1
+
+- Fix non-ASCII characer in `mod_caulochat`.
+
 # caulobrowser 0.13.0
 
 - Adds the new CauloBrowser logo, drawn by Frank Santoriello.
