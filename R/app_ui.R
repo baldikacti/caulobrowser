@@ -38,20 +38,34 @@ app_ui <- function(request) {
           class = "container-fluid",
           style = "max-width: 1400px; margin: 0 auto; padding-top: 20px;",
 
-          # Header
+          # Header: logo | title | empty balancing column, so the title
+          # stays centred; columns stack below the md breakpoint
           shiny::div(
-            class = "text-center mb-4",
-            shiny::h2("CauloBrowser"),
-            shiny::p(
-              class = "lead text-muted",
-              "A systems biology resource for ",
-              shiny::em("Caulobacter crescentus")
-            )
+            class = "row align-items-center mb-4",
+            shiny::div(
+              class = "col-md text-center text-md-end",
+              shiny::tags$img(
+                src = "www/caulobacter_logo.png",
+                alt = "CauloBrowser logo",
+                width = 160,
+                class = "img-fluid"
+              )
+            ),
+            shiny::div(
+              class = "col-md-auto text-center",
+              shiny::h2("CauloBrowser"),
+              shiny::p(
+                class = "lead text-muted mb-0",
+                "A systems biology resource for ",
+                shiny::em("Caulobacter crescentus")
+              )
+            ),
+            shiny::div(class = "col-md")
           ),
 
           # Gene search module
-          shiny::wellPanel(
-            mod_gene_search_ui("gene_search")
+          bslib::card(
+            bslib::card_body(mod_gene_search_ui("gene_search"))
           ),
 
           # Results: shown only after search
@@ -59,40 +73,24 @@ app_ui <- function(request) {
             condition = "output.has_results",
             ns = shiny::NS(NULL),
 
-            # Section 1: Overview table (Figure 1)
             bslib::accordion(
+              open = "Gene Overview",
               bslib::accordion_panel(
-                title = "Gene Overview",
+                "Gene Overview",
                 mod_overview_table_ui("overview_table")
               ),
-              open = TRUE
-            ),
-
-            # Section 2: Expression & Localization (Figure 2)
-            bslib::accordion(
               bslib::accordion_panel(
-                title = "Expression & Localization",
+                "Expression & Localization",
                 mod_expression_ui("expression")
               ),
-              open = FALSE
-            ),
-
-            # Section 3: Expression Browser
-            bslib::accordion(
               bslib::accordion_panel(
-                title = "Expression Browser",
+                "Expression Browser",
                 mod_de_heatmap_ui("expression_heatmap")
               ),
-              open = FALSE
-            ),
-
-            # Section 4: Fitness Browser
-            bslib::accordion(
               bslib::accordion_panel(
-                title = "Fitness Browser",
+                "Fitness Browser",
                 mod_de_heatmap_ui("fitness_heatmap")
-              ),
-              open = FALSE
+              )
             )
           )
         )
@@ -160,6 +158,13 @@ app_ui <- function(request) {
               shiny::strong("Vincent Ayobami"),
               ", Schrader Lab, Indiana University"
             )
+          ),
+
+          shiny::h4("Logo"),
+          shiny::p(
+            "The CauloBrowser logo was drawn by ",
+            shiny::strong("Frank Santoriello"),
+            "."
           ),
 
           shiny::h4("References"),
@@ -233,7 +238,19 @@ golem_add_external_resources <- function() {
   )
 
   shiny::tags$head(
-    golem::favicon(),
+    # Transparent favicons. The SVG flips to white lines when the browser
+    # is in dark mode; the ICO is the fallback for browsers without SVG
+    # favicon support (Safari).
+    shiny::tags$link(rel = "icon", href = "www/favicon.ico", sizes = "32x32"),
+    shiny::tags$link(
+      rel = "icon",
+      type = "image/svg+xml",
+      href = "www/favicon.svg"
+    ),
+    shiny::tags$link(
+      rel = "apple-touch-icon",
+      href = "www/apple-touch-icon.png"
+    ),
     golem::bundle_resources(
       path = app_sys("app/www"),
       app_title = "CauloBrowser"
@@ -241,12 +258,6 @@ golem_add_external_resources <- function() {
     # Custom CSS
     shiny::tags$style(shiny::HTML(
       "
-      .well {
-        background-color: #ffffff;
-        border: 1px solid #dee2e6;
-        border-radius: 8px;
-        padding: 20px;
-      }
       .card {
         margin-bottom: 20px;
         border-radius: 8px;
