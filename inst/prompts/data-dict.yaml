@@ -191,6 +191,20 @@ tables:
       - name: protein_sequence
         type: string
         description: Full amino acid sequence (single-letter code). Avoid selecting unless asked.
+      - name: localisome
+        type: string
+        description: >-
+          Subcellular localization from the Localisome screen of mCherry
+          fusions, as a JSON object keyed by the fused terminus:
+          `{"cterm": {"localization": ..., "image": ...}, "nterm": {...}}`.
+          Any field can be null; the whole column is NULL for genes not in the
+          screen (262 genes have data). Extract with
+          `localisome->>'$.cterm.localization'` or
+          `localisome->>'$.nterm.localization'`. Localization values:
+          `Patchy/Spotty`, `Pole`, `Middle OR Pole`, `Central - Focus`,
+          `Varied Focus`, `Middle AND Pole`, `Line`, `Stalk`,
+          `Variable Focus`, `Pole - Indeterminate`. For general subcellular
+          location (membrane, cytoplasm) use `subcellular_location_cc`.
 
   experiments:
     description: >-

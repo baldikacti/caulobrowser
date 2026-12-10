@@ -74,6 +74,47 @@ opt_link <- function(val, url, label) {
   if (missing_val(val)) NULL else ext_link(url, label)
 }
 
+#' Format a gene's Localisome JSON as HTML for the overview table
+#'
+#' The `genes.localisome` column holds one JSON object per gene, keyed by the
+#' terminus the mCherry tag was fused to:
+#' `{"cterm":{"localization":..,"image":..},"nterm":{..}}`. Annotation and
+#' image are independent, so either can be `null`.
+#'
+#' @param x Character scalar. The JSON string, or `NA` for genes that were not
+#'   in the Localisome screen.
+#' @return An HTML string with one line per fusion that has an annotation or
+#'   an image, an em-dash when the gene was screened but neither fusion has
+#'   either, or `NA` when `x` is missing.
+#' @noRd
+format_localisome <- function(x) {
+  if (missing_val(x)) {
+    return(NA_character_)
+  }
+  loc <- jsonlite::fromJSON(x)
+  termini <- c(cterm = "C-term", nterm = "N-term")
+  parts <- lapply(names(termini), function(term) {
+    t <- loc[[term]]
+    if (is.null(t$localization) && is.null(t$image)) {
+      return(NULL)
+    }
+    txt <- if (is.null(t$localization)) {
+      "<i>not annotated</i>"
+    } else {
+      htmltools::htmlEscape(t$localization)
+    }
+    img <- if (is.null(t$image)) {
+      ""
+    } else {
+      url <- htmltools::htmlEscape(t$image, attribute = TRUE)
+      sprintf(" (%s)", ext_link(url, "image"))
+    }
+    sprintf("<b>%s:</b> %s%s", termini[[term]], txt, img)
+  })
+  parts <- Filter(Negate(is.null), parts)
+  if (length(parts) == 0) "\u2014" else paste(parts, collapse = "<br>")
+}
+
 #' Build a Shiny-wired Gene Viewer navigation link
 #'
 #' Generates an `<a>` tag whose `onclick` fires `Shiny.setInputValue` so the
