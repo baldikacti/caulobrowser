@@ -80,7 +80,7 @@ app_ui <- function(request) {
                 mod_overview_table_ui("overview_table")
               ),
               bslib::accordion_panel(
-                "Expression & Localization",
+                "Expression",
                 mod_expression_ui("expression")
               ),
               bslib::accordion_panel(

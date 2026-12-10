@@ -1,3 +1,13 @@
+# caulobrowser (development version)
+
+- The gene overview table shows Localisome mCherry-fusion localization for the
+  C- and N-terminal fusions, with links to the images, from the new
+  `genes.localisome` column. CauloChat's data dictionary describes the column.
+  Databases without the column still work; the row is left blank.
+- The Gene Viewer loads JBrowseR only when its tab is first opened, so the
+  initial page load drops from about 15 MB to 3 MB of JavaScript and CSS. This
+  removes most of the blank screen users saw on connecting.
+
 # caulobrowser 0.13.1
 
 - Fix non-ASCII characer in `mod_caulochat`.

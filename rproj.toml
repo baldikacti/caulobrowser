@@ -1,6 +1,6 @@
 [project]
 name = "caulobrowser"
-version = "0.11.2"
+version = "0.13.1"
 type = "package"
 title = "CauloBrowser: A Systems Biology Resource for Caulobacter Crescentus"
 description = '''
