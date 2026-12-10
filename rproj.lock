@@ -2350,17 +2350,17 @@ metadata = { RemoteHash = "06e87a9c387da33f4ce8de91d037c090b924689b5ff487d3c0c75
 [[targets.packages]]
 package = "rversions"
 version = "3.0.0"
-binary = false
-platform = "source"
+binary = true
+platform = "aarch64-apple-darwin"
 dependencies = ["curl"]
-sources = ["https://p3m.dev/cran/2025-10-10/src/contrib/rversions_3.0.0.tar.gz"]
-target = "src/rversions_3.0.0-7e84a072.tar.gz"
+sources = ["https://p3m.dev/cran/2025-10-10/bin/macosx/sonoma-arm64/contrib/4.6/rversions_3.0.0.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/rversions_3.0.0-7e84a072.tgz"
 groups = ["dev"]
 metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378cb6930933e1" }
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.13.1"
+version = "0.14.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -2390,7 +2390,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "e5f2a677b7a3400d153fa37f5a6e4dfec376b433efefabdb5478178368ac30e4", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -4745,7 +4745,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.13.1"
+version = "0.14.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -4775,7 +4775,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "e5f2a677b7a3400d153fa37f5a6e4dfec376b433efefabdb5478178368ac30e4", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -7153,7 +7153,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.13.1"
+version = "0.14.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -7183,7 +7183,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "e5f2a677b7a3400d153fa37f5a6e4dfec376b433efefabdb5478178368ac30e4", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -9538,7 +9538,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.13.1"
+version = "0.14.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -9568,4 +9568,4 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "e5f2a677b7a3400d153fa37f5a6e4dfec376b433efefabdb5478178368ac30e4", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
