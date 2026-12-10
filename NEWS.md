@@ -1,3 +1,15 @@
+# caulobrowser 0.14.0
+
+- The gene overview table shows Localisome mCherry-fusion localization for the
+  C- and N-terminal fusions, with links to the images, from the new
+  `genes.localisome` column.
+- The Gene Viewer loads JBrowseR only when its tab is first opened to reduce
+  load times.
+
+# caulobrowser 0.13.1
+
+- Fix non-ASCII characer in `mod_caulochat`.
+
 # caulobrowser 0.13.0
 
 - Adds the new CauloBrowser logo, drawn by Frank Santoriello.

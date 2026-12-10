@@ -138,6 +138,63 @@ test_that("opt_link returns a link string when val is present", {
   expect_match(result, 'target="_blank"', fixed = TRUE)
 })
 
+# ── format_localisome ─────────────────────────────────────────────────────────
+
+loc_json <- function(cl = NULL, ci = NULL, nl = NULL, ni = NULL) {
+  jsonlite::toJSON(
+    list(
+      cterm = list(localization = cl, image = ci),
+      nterm = list(localization = nl, image = ni)
+    ),
+    auto_unbox = TRUE,
+    null = "null"
+  ) |>
+    as.character()
+}
+
+test_that("format_localisome returns NA for genes not in the screen", {
+  expect_identical(format_localisome(NA_character_), NA_character_)
+})
+
+test_that("format_localisome shows both fusions with image links", {
+  result <- format_localisome(loc_json(
+    "Middle OR Pole", "https://example.com/c.php?id=CC0012",
+    "Pole", "https://example.com/n.php?id=CC0012"
+  ))
+  expect_match(result, "<b>C-term:</b> Middle OR Pole", fixed = TRUE)
+  expect_match(result, "<b>N-term:</b> Pole", fixed = TRUE)
+  expect_match(result, 'href="https://example.com/c.php?id=CC0012"', fixed = TRUE)
+  expect_match(result, 'href="https://example.com/n.php?id=CC0012"', fixed = TRUE)
+  expect_match(result, "<br>", fixed = TRUE)
+})
+
+test_that("format_localisome omits a fusion with no annotation or image", {
+  result <- format_localisome(loc_json("Central - Focus", "https://example.com/c"))
+  expect_match(result, "C-term", fixed = TRUE)
+  expect_no_match(result, "N-term", fixed = TRUE)
+  expect_no_match(result, "<br>", fixed = TRUE)
+})
+
+test_that("format_localisome keeps an image that has no annotation", {
+  result <- format_localisome(loc_json(ni = "https://example.com/n"))
+  expect_match(result, "<b>N-term:</b> <i>not annotated</i>", fixed = TRUE)
+  expect_match(result, 'href="https://example.com/n"', fixed = TRUE)
+})
+
+test_that("format_localisome keeps an annotation that has no image", {
+  result <- format_localisome(loc_json(cl = "Stalk"))
+  expect_equal(result, "<b>C-term:</b> Stalk")
+})
+
+test_that("format_localisome returns an em-dash when both fusions are empty", {
+  expect_equal(format_localisome(loc_json()), "—")
+})
+
+test_that("format_localisome escapes HTML in the annotation", {
+  result <- format_localisome(loc_json(cl = "<script>x</script>"))
+  expect_no_match(result, "<script>", fixed = TRUE)
+})
+
 # ── viewer_link ───────────────────────────────────────────────────────────────
 
 test_that("viewer_link returns NULL when start_pos is NA", {

@@ -115,6 +115,18 @@ mod_overview_table_server <- function(id, gene_results, db_con) {
       })
       rows[["Product"]] <- genes$product
       rows[["Function"]] <- genes$function_cc
+      # Databases built before the Localisome data was added have no column
+      localisome <- if ("localisome" %in% names(genes)) {
+        genes$localisome
+      } else {
+        rep(NA_character_, n)
+      }
+      rows[["Localization (Localisome)"]] <- vapply(
+        localisome,
+        format_localisome,
+        character(1),
+        USE.NAMES = FALSE
+      )
 
       # ── Section: Additional Resources───────────────────────────────────────
       rows[[".hdr.Additional Resources"]] <- rep("", n)

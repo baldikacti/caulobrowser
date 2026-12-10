@@ -12,7 +12,9 @@ mod_gene_viewer_ui <- function(id) {
   tagList(
     bslib::card(
       bslib::card_header("Gene Viewer"),
-      bslib::card_body(JBrowseR::JBrowseROutput(ns("browserOutput")))
+      # The JBrowseR widget is inserted by the server the first time the tab
+      # is shown, so its ~12 MB JavaScript bundle is not part of the page load.
+      bslib::card_body(shiny::uiOutput(ns("browser_ui")))
     )
   )
 }
@@ -94,6 +96,11 @@ mod_gene_viewer_server <- function(
       } else {
         loc
       }
+    })
+
+    # Lazy load JBrowser to reduce initial load times
+    output$browser_ui <- shiny::renderUI({
+      JBrowseR::JBrowseROutput(ns("browserOutput"))
     })
 
     output$browserOutput <- JBrowseR::renderJBrowseR({

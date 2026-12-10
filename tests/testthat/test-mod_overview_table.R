@@ -72,6 +72,49 @@ testServer(
   }
 )
 
+# Localisome row is formatted from the JSON column when it is present
+testServer(
+  mod_overview_table_server,
+  args = list(
+    gene_results = shiny::reactive({
+      genes <- search_genes(test_db_con(), "CCNA_00090,CCNA_01248")
+      genes$localisome <- c(
+        '{"cterm":{"localization":"Pole","image":"https://example.com/c"},"nterm":{"localization":null,"image":null}}',
+        NA_character_
+      )
+      genes
+    }),
+    db_con = shiny::reactiveVal(NULL)
+  ),
+  {
+    df <- overview_data()
+    row <- df[df$Category == "Localization (Localisome)", ]
+    expect_equal(nrow(row), 1)
+    loc <- unlist(row[-1])
+    expect_true(any(grepl("<b>C-term:</b> Pole", loc, fixed = TRUE)))
+    expect_true(any(is.na(loc)))
+  }
+)
+
+# Localisome row is blank when the database has no localisome column
+testServer(
+  mod_overview_table_server,
+  args = list(
+    gene_results = shiny::reactive({
+      genes <- search_genes(test_db_con(), "CCNA_01248")
+      genes$localisome <- NULL
+      genes
+    }),
+    db_con = shiny::reactiveVal(NULL)
+  ),
+  {
+    df <- overview_data()
+    expect_true(
+      is.na(df$CCNA_01248[df$Category == "Localization (Localisome)"])
+    )
+  }
+)
+
 # viewer_location is NULL before any Gene Viewer link is clicked
 testServer(
   mod_overview_table_server,

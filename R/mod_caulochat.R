@@ -93,7 +93,7 @@ caulochat_model_footer <- function(info) {
     shiny::icon("microchip"),
     "Model: ",
     shiny::strong(info$model),
-    paste0(" · Provider: ", info$provider)
+    paste0(" \u00b7 Provider: ", info$provider)
   )
 }
 
