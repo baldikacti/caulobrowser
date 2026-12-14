@@ -50,6 +50,7 @@ The app reads from a DuckDB database with six tables.
 | `SMR` | VARCHAR | |
 | `sequence_similarities` | VARCHAR | |
 | `protein_sequence` | VARCHAR | |
+| `localisome`              | JSON    | {"cterm":{"localization":"\<location in cell\>","image":"\<path to image\>","citation":"\<doi path\>"},"nterm":{"localization": "\<location in cell\>","image": "\<path to image\>","citation":"\<doi path\>"}} |
 
 ## experiments
 
@@ -75,7 +76,6 @@ The app reads from a DuckDB database with six tables.
 | `doi` | VARCHAR | |
 | `geo_id` | VARCHAR | |
 | `notes` | VARCHAR | |
-| `date_added` | VARCHAR | |
 
 ## experiment_conditions
 
