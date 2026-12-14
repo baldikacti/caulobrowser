@@ -1,3 +1,8 @@
+# caulobrowser 0.14.1
+
+* Adds citations to Localization section.
+* Updates DATABASE_SCHEMA and `data_dict.yaml`
+
 # caulobrowser 0.14.0
 
 - The gene overview table shows Localisome mCherry-fusion localization for the
