@@ -45,7 +45,7 @@ Suggests:
     testthat (>= 3.0.0),
     usethis,
     watcher,
-    yaml
+    withr
 Remotes:
     gmod/JBrowseR
 LazyData: true

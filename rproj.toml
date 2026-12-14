@@ -52,10 +52,10 @@ roxygen2 = "*"
 spelling = "*"
 testthat = ">= 3.0.0"
 usethis = "*"
-yaml = "*"
 attachment = "*"
 rmarkdown = "*"
 watcher = "*"
+withr = "*"
 
 [build]
 lazy-data = true
