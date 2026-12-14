@@ -59,7 +59,8 @@ The project library is managed by `rig proj` (`rproj.toml` manifest, `rproj.lock
 library in `.rvenv/`). `DESCRIPTION` is the source of truth: after editing it
 (e.g. `usethis::use_package()`, `attachment::att_amend_desc()`), run
 `just rig_import` to copy its dependencies and version into `rproj.toml` and re-lock.
-`just bump` does this automatically.
+`just bump` does this automatically. `rproj.lock` is committed: the Docker image
+installs from it (`rig proj sync --frozen`), so commit it whenever it changes.
 
 - `just env` — lock + sync (build the dev environment)
 - `just lock [-U]` / `just sync` — resolve / install; flags pass through

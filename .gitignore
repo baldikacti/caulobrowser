@@ -11,7 +11,6 @@ inst/doc
 deploy/
 test.R
 .shinychat/
-rproj.lock
 
 # rig rvenv start
 # Everything in .rvenv is machine-specific output of `rig proj sync`; it can
