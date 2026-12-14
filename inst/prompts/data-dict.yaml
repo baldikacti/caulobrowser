@@ -196,7 +196,7 @@ tables:
         description: >-
           Subcellular localization from the Localisome screen of mCherry
           fusions, as a JSON object keyed by the fused terminus:
-          `{"cterm": {"localization": ..., "image": ...}, "nterm": {...}}`.
+          `{"cterm": {"localization": ..., "image": .., "citation": ...}, "nterm": {...}}`.
           Any field can be null; the whole column is NULL for genes not in the
           screen (262 genes have data). Extract with
           `localisome->>'$.cterm.localization'` or
@@ -292,9 +292,6 @@ tables:
       - name: notes
         type: string
         description: Additional notes about the experiment.
-      - name: date_added
-        type: string
-        description: Date (YYYY-MM-DD, stored as text) the experiment was added to the database.
 
   experiment_conditions:
     description: >-

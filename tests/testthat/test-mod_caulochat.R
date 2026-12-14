@@ -24,6 +24,20 @@ test_that("QueryChat registers every data-dict table", {
   expect_setequal(names(dict$tables), caulochat_tables)
 })
 
+test_that("data-dict columns match the database columns", {
+  test_db_path()
+  con <- test_db_con()
+  on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
+
+  dict <- yaml::read_yaml(
+    system.file("prompts", "data-dict.yaml", package = "caulobrowser")
+  )
+  for (tbl in names(dict$tables)) {
+    dict_cols <- vapply(dict$tables[[tbl]]$columns, `[[`, character(1), "name")
+    expect_setequal(dict_cols, DBI::dbListFields(con, tbl))
+  }
+})
+
 test_that("UI is chat-first with a results drawer and transcript download", {
   local_caulochat_config()
   html <- as.character(mod_caulochat_ui(id = "test"))

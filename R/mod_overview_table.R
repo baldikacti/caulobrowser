@@ -121,7 +121,7 @@ mod_overview_table_server <- function(id, gene_results, db_con) {
       } else {
         rep(NA_character_, n)
       }
-      rows[["Localization (Localisome)"]] <- vapply(
+      rows[["Localization"]] <- vapply(
         localisome,
         format_localisome,
         character(1),
