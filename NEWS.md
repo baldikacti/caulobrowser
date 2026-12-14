@@ -1,3 +1,7 @@
+# caulobrowser 0.15.1
+
+* Adds rpoj.lock back to git.
+
 # caulobrowser 0.15.0
 
 * Build updates.
