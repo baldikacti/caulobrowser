@@ -159,3 +159,24 @@ testServer(
     expect_equal(viewer_location(), loc)
   }
 )
+
+# Essential row is URL-decoded; missing annotations stay NA (not "")
+testServer(
+  mod_overview_table_server,
+  args = list(
+    gene_results = shiny::reactive(
+      search_genes(
+        test_db_con(),
+        "CCNA_00005, CCNA_01248"
+      )
+    ),
+    db_con = shiny::reactiveVal(NULL)
+  ),
+  {
+    df <- overview_data()
+    ess <- df[df$Category == "Essential", ]
+    expect_match(ess[["dnaQ"]], "Christen, et al.", fixed = TRUE)
+    expect_false(grepl("%2C", ess[["dnaQ"]], fixed = TRUE))
+    expect_true(is.na(ess[["CCNA_01248"]]))
+  }
+)

@@ -31,6 +31,7 @@ Imports:
     shiny (>= 1.0.0),
     shinychat (>= 0.5.0),
     stats,
+    utils,
     V8 (>= 8.0.0),
     yaml (>= 2.0.0)
 Suggests:
@@ -49,7 +50,7 @@ Suggests:
 Remotes:
     gmod/JBrowseR
 LazyData: true
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US

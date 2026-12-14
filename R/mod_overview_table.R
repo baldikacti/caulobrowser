@@ -42,7 +42,16 @@ mod_overview_table_server <- function(id, gene_results, db_con) {
       )
       rows[["Strand"]] <- genes$strand
       rows[["Biotype"]] <- genes$gene_biotype
-      rows[["Essential"]] <- genes$essential
+      rows[["Essential"]] <- vapply(
+        genes$essential,
+        function(x) {
+          notes <- essential_notes(x)
+          # Keep NA (not "") for missing: "" cells are styled as section headers
+          if (length(notes) == 0) NA_character_ else paste(notes, collapse = "; ")
+        },
+        character(1),
+        USE.NAMES = FALSE
+      )
       rows[["Gene Viewer"]] <- sapply(seq_len(n), function(i) {
         g <- genes[i, ]
         viewer_link(g$start_pos, g$end_pos, ns)

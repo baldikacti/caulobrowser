@@ -45,6 +45,63 @@ na_or <- function(x, or = "\u2014", md = FALSE) {
   if (md) shiny::markdown(x) else x
 }
 
+#' Split and decode a `genes.essential` annotation
+#'
+#' The column stores one or more URL-encoded notes separated by literal
+#' commas (commas inside a note are encoded as `%2C`).
+#'
+#' @param x A scalar character value from `genes.essential`.
+#' @return A character vector of decoded notes; empty when `x` is missing.
+#' @noRd
+essential_notes <- function(x) {
+  if (!is_present(x)) {
+    return(character())
+  }
+  notes <- trimws(strsplit(x, ",", fixed = TRUE)[[1]])
+  notes <- notes[nzchar(notes)]
+  vapply(notes, utils::URLdecode, character(1), USE.NAMES = FALSE)
+}
+
+#' Build the essential-gene warning shown above the fitness heatmap
+#'
+#' @param genes Data frame of searched genes with `gene_id`, `gene_name` and
+#'   `essential` columns.
+#' @return A `shiny.tag` with one line per gene whose annotation marks it as
+#'   essential (with any further notes for that gene appended), or `NULL` when
+#'   no searched gene is essential.
+#' @noRd
+essential_warning <- function(genes) {
+  if (is.null(genes) || nrow(genes) == 0 || !"essential" %in% names(genes)) {
+    return(NULL)
+  }
+  items <- lapply(seq_len(nrow(genes)), function(i) {
+    notes <- essential_notes(genes$essential[[i]])
+    if (!any(startsWith(tolower(notes), "gene is essential"))) {
+      return(NULL)
+    }
+    gene_id <- genes$gene_id[[i]]
+    gene_name <- genes$gene_name[[i]]
+    label <- if (!is_present(gene_name) || identical(gene_name, gene_id)) {
+      gene_id
+    } else {
+      paste0(gene_name, " (", gene_id, ")")
+    }
+    shiny::tags$li(
+      shiny::tags$strong(paste0(label, ":")),
+      paste(notes, collapse = "; ")
+    )
+  })
+  items <- Filter(Negate(is.null), items)
+  if (length(items) == 0) {
+    return(NULL)
+  }
+  shiny::div(
+    class = "text-danger small mb-3",
+    role = "alert",
+    shiny::tags$ul(class = "list-unstyled mb-0", items)
+  )
+}
+
 #' Test whether a scalar is NA or empty string
 #'
 #' @param x A scalar value to test.

@@ -138,3 +138,72 @@ testServer(
     expect_equal(plot_height_px(), 200L)
   }
 )
+
+# essential_notes splits on literal commas and URL-decodes each note
+test_that("essential_notes decodes and splits annotations", {
+  x <- paste0(
+    "gene is essential according to Tn-seq experiments of Christen%2C et al.",
+    " (2011) Mol Syst Biol. 30%3B7:528.,other note"
+  )
+  notes <- essential_notes(x)
+  expect_length(notes, 2)
+  expect_match(notes[1], "Christen, et al.", fixed = TRUE)
+  expect_match(notes[1], "30;7:528", fixed = TRUE)
+  expect_equal(notes[2], "other note")
+  expect_length(essential_notes(NA_character_), 0)
+  expect_length(essential_notes(""), 0)
+})
+
+# essential_warning lists only genes annotated as essential
+test_that("essential_warning flags essential genes only", {
+  genes <- data.frame(
+    gene_id = c("CCNA_00001", "CCNA_00002", "CCNA_00003"),
+    gene_name = c("dnaA", "CCNA_00002", "recA"),
+    essential = c(
+      "gene is essential according to Tn-seq experiments of Christen%2C et al.",
+      NA,
+      "gene expression is induced by SOS response system"
+    )
+  )
+  html <- as.character(essential_warning(genes))
+  expect_match(html, "text-danger", fixed = TRUE)
+  expect_match(html, "dnaA (CCNA_00001)", fixed = TRUE)
+  expect_match(html, "Christen, et al.", fixed = TRUE)
+  expect_false(grepl("recA", html, fixed = TRUE))
+  expect_null(essential_warning(genes[2:3, ]))
+  expect_null(essential_warning(genes[0, ]))
+})
+
+# The warning is rendered only when show_essential = TRUE
+testServer(
+  mod_de_heatmap_server,
+  args = list(
+    gene_results = shiny::reactive(data.frame(
+      gene_id = "CCNA_00001",
+      gene_name = "dnaA",
+      essential = "gene is essential according to Tn-seq experiments"
+    )),
+    dtype_filter = c("tnseq"),
+    db_con = shiny::reactiveVal(NULL),
+    show_essential = TRUE
+  ),
+  {
+    expect_match(output$essential_warning$html, "dnaA", fixed = TRUE)
+  }
+)
+
+testServer(
+  mod_de_heatmap_server,
+  args = list(
+    gene_results = shiny::reactive(data.frame(
+      gene_id = "CCNA_00001",
+      gene_name = "dnaA",
+      essential = "gene is essential according to Tn-seq experiments"
+    )),
+    dtype_filter = c("rnaseq"),
+    db_con = shiny::reactiveVal(NULL)
+  ),
+  {
+    expect_false(any(grepl("dnaA", output$essential_warning$html, fixed = TRUE)))
+  }
+)

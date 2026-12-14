@@ -1,5 +1,11 @@
 # caulobrowser (development version)
 
+* The Fitness Browser shows a red warning between the display filters and the
+  heatmap when a searched gene is annotated as essential (Christen et al. 2011
+  Tn-seq) in `genes.essential`, along with any other notes for that gene.
+* The overview table's "Essential" row shows decoded text (e.g. "Christen, et
+  al." instead of "Christen%2C et al."), with multiple notes separated by "; ".
+
 # caulobrowser 0.15.1
 
 * Adds rpoj.lock back to git.
