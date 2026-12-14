@@ -2320,7 +2320,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.15.1.9000"
+version = "0.16.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -2351,7 +2351,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fff94d3c06f54f90e11b9527033f21a3ad4877d1a43de2363eb3449a32651a28", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "f1d13a1fa68e99bc76b5b456d66c69d7dd7da861ca5b4c540cd76a398509f093", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -4666,7 +4666,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.15.1.9000"
+version = "0.16.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -4697,7 +4697,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fff94d3c06f54f90e11b9527033f21a3ad4877d1a43de2363eb3449a32651a28", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "f1d13a1fa68e99bc76b5b456d66c69d7dd7da861ca5b4c540cd76a398509f093", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -7036,7 +7036,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.15.1.9000"
+version = "0.16.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -7067,7 +7067,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fff94d3c06f54f90e11b9527033f21a3ad4877d1a43de2363eb3449a32651a28", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "f1d13a1fa68e99bc76b5b456d66c69d7dd7da861ca5b4c540cd76a398509f093", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -9382,7 +9382,7 @@ metadata = { RemoteHash = "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378
 
 [[targets.packages]]
 package = "caulobrowser"
-version = "0.15.1.9000"
+version = "0.16.0"
 binary = false
 platform = "source"
 dependencies = [
@@ -9413,4 +9413,4 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fff94d3c06f54f90e11b9527033f21a3ad4877d1a43de2363eb3449a32651a28", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "f1d13a1fa68e99bc76b5b456d66c69d7dd7da861ca5b4c540cd76a398509f093", RemoteType = "local", RemoteUrl = "." }

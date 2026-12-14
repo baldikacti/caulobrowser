@@ -1,6 +1,6 @@
 [project]
 name = "caulobrowser"
-version = "0.15.1.9000"
+version = "0.16.0"
 type = "package"
 title = "CauloBrowser: A Systems Biology Resource for Caulobacter Crescentus"
 description = '''
@@ -62,7 +62,7 @@ withr = "*"
 lazy-data = true
 
 [config.roxygen2]
-version = "8.1.1"
+version = "8.1.2"
 
 [config.testthat]
 edition = 3
