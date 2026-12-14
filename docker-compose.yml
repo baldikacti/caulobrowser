@@ -6,7 +6,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: docker.io/baldikacti/caulobrowser:latest
+    image: registry.harmonyhpc.io/baldikacti_umass_edu-pub/caulobrowser:latest
     ports:
       - "3838:3838"
     environment:

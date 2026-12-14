@@ -47,6 +47,37 @@ usethis::use_package("pkg")    # add a new dependency
 golem::document_and_reload()   # rebuild docs + reload
 ```
 
+### justfile shortcuts
+
+Common tasks are wrapped in the [justfile](justfile) (`just` with no args lists them):
+`run`, `document`, `deps`, `format` (air), `install`, `test`, `coverage`, `check`,
+`build` (tarball into `deploy/`), `build_readme`, `run_docker` / `stop_docker`.
+
+## Development workflow
+
+Standard usethis/devtools package workflow on GitHub:
+
+1. Work on a feature branch off `main`; open a PR into `main`. PRs run
+   R-CMD-check and test-coverage (Codecov reports status only, no PR comments —
+   see `codecov.yml`).
+2. Record user-facing changes under the top (development version) heading in `NEWS.md`.
+3. Edit `README.Rmd` only; regenerate `README.md` with `just build_readme`.
+
+### Releasing
+
+1. `just bump [major|minor|patch]` — `usethis::use_version()` sets the release
+   version in `DESCRIPTION` and the `NEWS.md` heading. Commit, PR, merge to `main`.
+2. `just release` (on an up-to-date, clean `main`) — `usethis::use_github_release()`
+   creates the `vX.Y.Z` tag and a GitHub release with the `NEWS.md` section as notes.
+3. `just dev_version` — `usethis::use_dev_version(push = TRUE)` bumps to
+   `X.Y.Z.9000` and pushes.
+
+The `vX.Y.Z` tag triggers `.github/workflows/docker-publish.yml`, which builds
+linux/amd64 + linux/arm64 images via `docker/github-builder` and pushes
+`registry.harmonyhpc.io/baldikacti_umass_edu-pub/caulobrowser` tagged `X.Y.Z`
+and `latest`. Docker images are only built on release tags. Registry credentials
+come from the repo variable `HARMONY_USERNAME` and secret `HARMONY_PASSWORD`.
+
 ## Architecture
 
 CauloBrowser is a **golem-based R package** that exposes a single Shiny app via `run_app()`. The golem framework wraps the app as an R package, so standard R package tooling (`devtools`, `testthat`) applies throughout.
