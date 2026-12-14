@@ -106,6 +106,8 @@ bump which="minor":
 release:
     #!/usr/bin/env bash
     set -euo pipefail
+    version=$(Rscript -e "cat(read.dcf('DESCRIPTION')[, 'Version'])")
+    [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version $version is not a release version (X.Y.Z); run 'just bump' first"; exit 1; }
     [ "$(git branch --show-current)" = "main" ] || { echo "Not on main"; exit 1; }
     git diff --quiet && git diff --cached --quiet || { echo "Uncommitted changes"; exit 1; }
     git fetch origin
