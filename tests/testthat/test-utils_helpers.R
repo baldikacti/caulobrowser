@@ -140,11 +140,12 @@ test_that("opt_link returns a link string when val is present", {
 
 # ── format_localisome ─────────────────────────────────────────────────────────
 
-loc_json <- function(cl = NULL, ci = NULL, nl = NULL, ni = NULL) {
+loc_json <- function(cl = NULL, ci = NULL, nl = NULL, ni = NULL,
+                     cc = NULL, nc = NULL) {
   jsonlite::toJSON(
     list(
-      cterm = list(localization = cl, image = ci),
-      nterm = list(localization = nl, image = ni)
+      cterm = list(localization = cl, image = ci, citation = cc),
+      nterm = list(localization = nl, image = ni, citation = nc)
     ),
     auto_unbox = TRUE,
     null = "null"
@@ -161,8 +162,8 @@ test_that("format_localisome shows both fusions with image links", {
     "Middle OR Pole", "https://example.com/c.php?id=CC0012",
     "Pole", "https://example.com/n.php?id=CC0012"
   ))
-  expect_match(result, "<b>C-term:</b> Middle OR Pole", fixed = TRUE)
-  expect_match(result, "<b>N-term:</b> Pole", fixed = TRUE)
+  expect_match(result, "<b>C-term mCherry fusion:</b> Middle OR Pole", fixed = TRUE)
+  expect_match(result, "<b>N-term mCherry fusion:</b> Pole", fixed = TRUE)
   expect_match(result, 'href="https://example.com/c.php?id=CC0012"', fixed = TRUE)
   expect_match(result, 'href="https://example.com/n.php?id=CC0012"', fixed = TRUE)
   expect_match(result, "<br>", fixed = TRUE)
@@ -177,13 +178,45 @@ test_that("format_localisome omits a fusion with no annotation or image", {
 
 test_that("format_localisome keeps an image that has no annotation", {
   result <- format_localisome(loc_json(ni = "https://example.com/n"))
-  expect_match(result, "<b>N-term:</b> <i>not annotated</i>", fixed = TRUE)
+  expect_match(result, "<b>N-term mCherry fusion:</b> <i>not annotated</i>", fixed = TRUE)
   expect_match(result, 'href="https://example.com/n"', fixed = TRUE)
 })
 
 test_that("format_localisome keeps an annotation that has no image", {
   result <- format_localisome(loc_json(cl = "Stalk"))
-  expect_equal(result, "<b>C-term:</b> Stalk")
+  expect_equal(result, "<b>C-term mCherry fusion:</b> Stalk")
+})
+
+test_that("format_localisome links the citation DOI after the image", {
+  doi <- "https://doi.org/10.1073/pnas.0901781106"
+  result <- format_localisome(loc_json(
+    cl = "Pole", ci = "https://example.com/c", cc = doi, nc = doi
+  ))
+  expect_equal(
+    result,
+    paste0(
+      '<b>C-term mCherry fusion:</b> Pole (',
+      '<a href="https://example.com/c" target="_blank">image</a>, ',
+      '<a href="', doi, '" target="_blank">citation</a>)'
+    )
+  )
+})
+
+test_that("format_localisome links the citation when there is no image", {
+  doi <- "https://doi.org/10.1073/pnas.0901781106"
+  result <- format_localisome(loc_json(cl = "Stalk", cc = doi))
+  expect_equal(
+    result,
+    paste0(
+      '<b>C-term mCherry fusion:</b> Stalk (',
+      '<a href="', doi, '" target="_blank">citation</a>)'
+    )
+  )
+})
+
+test_that("format_localisome does not show a fusion that has only a citation", {
+  doi <- "https://doi.org/10.1073/pnas.0901781106"
+  expect_equal(format_localisome(loc_json(cc = doi, nc = doi)), "—")
 })
 
 test_that("format_localisome returns an em-dash when both fusions are empty", {

@@ -78,21 +78,23 @@ opt_link <- function(val, url, label) {
 #'
 #' The `genes.localisome` column holds one JSON object per gene, keyed by the
 #' terminus the mCherry tag was fused to:
-#' `{"cterm":{"localization":..,"image":..},"nterm":{..}}`. Annotation and
-#' image are independent, so either can be `null`.
+#' `{"cterm":{"localization":..,"image":..,"citation":..},"nterm":{..}}`.
+#' Annotation and image are independent, so either can be `null`; `citation`
+#' is a full `https://doi.org/...` URL.
 #'
 #' @param x Character scalar. The JSON string, or `NA` for genes that were not
 #'   in the Localisome screen.
 #' @return An HTML string with one line per fusion that has an annotation or
-#'   an image, an em-dash when the gene was screened but neither fusion has
-#'   either, or `NA` when `x` is missing.
+#'   an image (each followed by its image and citation links when present), an
+#'   em-dash when the gene was screened but neither fusion has either, or `NA`
+#'   when `x` is missing.
 #' @noRd
 format_localisome <- function(x) {
   if (missing_val(x)) {
     return(NA_character_)
   }
   loc <- jsonlite::fromJSON(x)
-  termini <- c(cterm = "C-term", nterm = "N-term")
+  termini <- c(cterm = "C-term mCherry fusion", nterm = "N-term mCherry fusion")
   parts <- lapply(names(termini), function(term) {
     t <- loc[[term]]
     if (is.null(t$localization) && is.null(t$image)) {
@@ -103,13 +105,16 @@ format_localisome <- function(x) {
     } else {
       htmltools::htmlEscape(t$localization)
     }
-    img <- if (is.null(t$image)) {
-      ""
-    } else {
-      url <- htmltools::htmlEscape(t$image, attribute = TRUE)
-      sprintf(" (%s)", ext_link(url, "image"))
-    }
-    sprintf("<b>%s:</b> %s%s", termini[[term]], txt, img)
+    links <- c(
+      if (!is.null(t$image)) {
+        ext_link(htmltools::htmlEscape(t$image, attribute = TRUE), "image")
+      },
+      if (!is.null(t$citation)) {
+        ext_link(htmltools::htmlEscape(t$citation, attribute = TRUE), "citation")
+      }
+    )
+    links <- if (length(links) == 0) "" else sprintf(" (%s)", paste(links, collapse = ", "))
+    sprintf("<b>%s:</b> %s%s", termini[[term]], txt, links)
   })
   parts <- Filter(Negate(is.null), parts)
   if (length(parts) == 0) "\u2014" else paste(parts, collapse = "<br>")

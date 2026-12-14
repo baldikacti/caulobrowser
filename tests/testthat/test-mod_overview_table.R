@@ -79,7 +79,7 @@ testServer(
     gene_results = shiny::reactive({
       genes <- search_genes(test_db_con(), "CCNA_00090,CCNA_01248")
       genes$localisome <- c(
-        '{"cterm":{"localization":"Pole","image":"https://example.com/c"},"nterm":{"localization":null,"image":null}}',
+        '{"cterm":{"localization":"Pole","image":"https://example.com/c","citation":"https://doi.org/10.1073/pnas.0901781106"},"nterm":{"localization":null,"image":null,"citation":"https://doi.org/10.1073/pnas.0901781106"}}',
         NA_character_
       )
       genes
@@ -88,10 +88,11 @@ testServer(
   ),
   {
     df <- overview_data()
-    row <- df[df$Category == "Localization (Localisome)", ]
+    row <- df[df$Category == "Localization", ]
     expect_equal(nrow(row), 1)
     loc <- unlist(row[-1])
-    expect_true(any(grepl("<b>C-term:</b> Pole", loc, fixed = TRUE)))
+    expect_true(any(grepl("<b>C-term mCherry fusion:</b> Pole", loc, fixed = TRUE)))
+    expect_true(any(grepl("https://doi.org/10.1073/pnas.0901781106", loc, fixed = TRUE)))
     expect_true(any(is.na(loc)))
   }
 )
@@ -110,7 +111,7 @@ testServer(
   {
     df <- overview_data()
     expect_true(
-      is.na(df$CCNA_01248[df$Category == "Localization (Localisome)"])
+      is.na(df$CCNA_01248[df$Category == "Localization"])
     )
   }
 )
