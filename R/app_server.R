@@ -70,7 +70,13 @@ app_server <- function(input, output, session) {
   )
 
   # ── Module: Fitness Browser (Section 4) ──────-----------------
-  mod_de_heatmap_server("fitness_heatmap", gene_results, c("tnseq"), db_con)
+  mod_de_heatmap_server(
+    "fitness_heatmap",
+    gene_results,
+    c("tnseq"),
+    db_con,
+    show_essential = TRUE
+  )
 
   # ── Navigate to Gene Viewer tab when a location is selected ───
   shiny::observeEvent(viewer_location(), {

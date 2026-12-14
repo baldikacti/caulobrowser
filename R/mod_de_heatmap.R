@@ -10,6 +10,9 @@
 #' @param gene_results Reactive data frame of selected genes from
 #'   `mod_gene_search_server()`.
 #' @param db_con Reactive DBI connection from `app_server`.
+#' @param show_essential Logical. When `TRUE`, a red warning listing searched
+#'   genes annotated as essential in `genes.essential` is shown between the
+#'   display filters and the heatmap. Used by the Fitness Browser.
 #'
 #' @name mod_de_heatmap
 #' @noRd
@@ -66,6 +69,7 @@ mod_de_heatmap_ui <- function(id) {
         )
       )
     ),
+    shiny::uiOutput(ns("essential_warning")),
     shiny::div(
       class = "row align-items-start",
       shiny::div(
@@ -81,8 +85,22 @@ mod_de_heatmap_ui <- function(id) {
   )
 }
 
-mod_de_heatmap_server <- function(id, gene_results, dtype_filter, db_con) {
+mod_de_heatmap_server <- function(
+  id,
+  gene_results,
+  dtype_filter,
+  db_con,
+  show_essential = FALSE
+) {
   shiny::moduleServer(id, function(input, output, session) {
+    # ── Essential-gene warning (Fitness Browser only) ──────────────────────
+    output$essential_warning <- shiny::renderUI({
+      if (!show_essential) {
+        return(NULL)
+      }
+      essential_warning(gene_results())
+    })
+
     # ── Fetch DE data, reacts to gene selection + data_type filter ─────────
     de_data <- shiny::reactive({
       genes <- gene_results()
