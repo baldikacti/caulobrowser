@@ -138,6 +138,10 @@ name = "usethis"
 constraint = "*"
 
 [[targets.direct_dependencies]]
+name = "watcher"
+constraint = "*"
+
+[[targets.direct_dependencies]]
 name = "yaml"
 constraint = "*"
 
@@ -1392,6 +1396,21 @@ groups = ["main"]
 metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
 
 [[targets.packages]]
+package = "watcher"
+version = "0.2.3"
+binary = true
+platform = "aarch64-apple-darwin"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/macosx/sonoma-arm64/contrib/4.6/watcher_0.2.3.tgz"]
+target = "bin/macosx/sonoma-arm64/4.6/watcher_0.2.3-9bfe01bf.tgz"
+groups = ["dev"]
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
+
+[[targets.packages]]
 package = "tidyselect"
 version = "1.2.1"
 binary = true
@@ -1994,16 +2013,16 @@ metadata = { RemoteHash = "e3b278b8c324a1aa2650141dd89d01253eea5c2555007422c7979
 [[targets.packages]]
 package = "vctrs"
 version = "0.7.3"
-binary = true
-platform = "aarch64-apple-darwin"
+binary = false
+platform = "source"
 dependencies = [
     "cli",
     "glue",
     "lifecycle",
     "rlang",
 ]
-sources = ["https://p3m.dev/cran/2026-04-12/bin/macosx/sonoma-arm64/contrib/4.6/vctrs_0.7.3.tgz"]
-target = "bin/macosx/sonoma-arm64/4.6/vctrs_0.7.3-fd6ec28d.tgz"
+sources = ["https://p3m.dev/cran/2026-04-12/src/contrib/vctrs_0.7.3.tar.gz"]
+target = "src/vctrs_0.7.3-fd6ec28d.tar.gz"
 groups = [
     "dev",
     "main",
@@ -2390,7 +2409,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "b72aab655981f266cc06742dbb38b55d3e311d3b25800ded69b7c4646e5817f4", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -2519,6 +2538,10 @@ constraint = ">= 3.0.0"
 
 [[targets.direct_dependencies]]
 name = "usethis"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "watcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -3067,10 +3090,10 @@ dependencies = [
     "textshaping",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-arm64/4.6/src/contrib/ragg_1.5.2.tar.gz"]
-target = "bin/linux/manylinux_2_28-arm64/4.6/ragg_1.5.2-f4469ffd.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-21/bin/linux/manylinux_2_28-arm64/4.6/src/contrib/ragg_1.5.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-arm64/4.6/ragg_1.5.2-a24558bd.tar.gz"
 groups = ["dev"]
-metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31, textshaping@1.0.5=12209d5535884b8b49bb56de10996cd797f806f44c691eefae2e8eb9786443dd" }
+metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
 
 [[targets.packages]]
 package = "JBrowseR"
@@ -3777,10 +3800,25 @@ groups = ["main"]
 metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
 
 [[targets.packages]]
-package = "tidyselect"
-version = "1.2.1"
+package = "watcher"
+version = "0.2.3"
 binary = true
 platform = "aarch64-unknown-linux-gnu"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/linux/manylinux_2_28-arm64/4.6/src/contrib/watcher_0.2.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-arm64/4.6/watcher_0.2.3-9bfe01bf.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
+
+[[targets.packages]]
+package = "tidyselect"
+version = "1.2.1"
+binary = false
+platform = "source"
 dependencies = [
     "withr",
     "cli",
@@ -3789,8 +3827,8 @@ dependencies = [
     "rlang",
     "vctrs",
 ]
-sources = ["https://p3m.dev/cran/2024-03-12/bin/linux/manylinux_2_28-arm64/4.6/src/contrib/tidyselect_1.2.1.tar.gz"]
-target = "bin/linux/manylinux_2_28-arm64/4.6/tidyselect_1.2.1-6c88146a.tar.gz"
+sources = ["https://p3m.dev/cran/2024-03-12/src/contrib/tidyselect_1.2.1.tar.gz"]
+target = "src/tidyselect_1.2.1-6c88146a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "169e97ba0bbfbcdf4a80534322751f87a04370310c40e27f04aac6525d45903c" }
 
@@ -4601,7 +4639,7 @@ metadata = { RemoteHash = "4adb4c243f74d811276529e346deaa064bce28dbfbb837208fc85
 
 [[targets.packages]]
 package = "textshaping"
-version = "1.0.5"
+version = "1.1.0"
 binary = true
 platform = "aarch64-unknown-linux-gnu"
 dependencies = [
@@ -4610,10 +4648,10 @@ dependencies = [
     "cpp11",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-arm64/4.6/src/contrib/textshaping_1.0.5.tar.gz"]
-target = "bin/linux/manylinux_2_28-arm64/4.6/textshaping_1.0.5-6868738f.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-21/bin/linux/manylinux_2_28-arm64/4.6/src/contrib/textshaping_1.1.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-arm64/4.6/textshaping_1.1.0-ad5e4d62.tar.gz"
 groups = ["dev"]
-metadata = { RemoteHash = "12209d5535884b8b49bb56de10996cd797f806f44c691eefae2e8eb9786443dd", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31" }
+metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31" }
 
 [[targets.packages]]
 package = "tibble"
@@ -4775,7 +4813,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "b72aab655981f266cc06742dbb38b55d3e311d3b25800ded69b7c4646e5817f4", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -4904,6 +4942,10 @@ constraint = ">= 3.0.0"
 
 [[targets.direct_dependencies]]
 name = "usethis"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "watcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -6177,6 +6219,22 @@ groups = ["main"]
 metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
 
 [[targets.packages]]
+package = "watcher"
+version = "0.2.3"
+binary = false
+platform = "source"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/src/contrib/watcher_0.2.3.tar.gz"]
+target = "src/watcher_0.2.3-9bfe01bf.tar.gz"
+groups = ["dev"]
+system_requirements = "'libfswatch' (optional, bundled copy compiled otherwise)"
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
+
+[[targets.packages]]
 package = "tidyselect"
 version = "1.2.1"
 binary = false
@@ -7183,7 +7241,7 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "b72aab655981f266cc06742dbb38b55d3e311d3b25800ded69b7c4646e5817f4", RemoteType = "local", RemoteUrl = "." }
 
 [[targets]]
 r_version = "4.6.1"
@@ -7312,6 +7370,10 @@ constraint = ">= 3.0.0"
 
 [[targets.direct_dependencies]]
 name = "usethis"
+constraint = "*"
+
+[[targets.direct_dependencies]]
+name = "watcher"
 constraint = "*"
 
 [[targets.direct_dependencies]]
@@ -7860,10 +7922,10 @@ dependencies = [
     "textshaping",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/ragg_1.5.2.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/ragg_1.5.2-f4469ffd.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-21/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/ragg_1.5.2.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/ragg_1.5.2-a24558bd.tar.gz"
 groups = ["dev"]
-metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31, textshaping@1.0.5=12209d5535884b8b49bb56de10996cd797f806f44c691eefae2e8eb9786443dd" }
+metadata = { RemoteHash = "1dad21034a403e84a835c90260a1d9d8dc43c8d100f7fe63dd01d5e928b28f16", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31, textshaping@1.1.0=2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7" }
 
 [[targets.packages]]
 package = "JBrowseR"
@@ -8570,10 +8632,25 @@ groups = ["main"]
 metadata = { RemoteHash = "528823b95daab4566137711f1c842027a952bea1b2ae6ff098e2ca512b17fe25" }
 
 [[targets.packages]]
-package = "tidyselect"
-version = "1.2.1"
+package = "watcher"
+version = "0.2.3"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/watcher_0.2.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/watcher_0.2.3-9bfe01bf.tar.gz"
+groups = ["dev"]
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
+
+[[targets.packages]]
+package = "tidyselect"
+version = "1.2.1"
+binary = false
+platform = "source"
 dependencies = [
     "withr",
     "cli",
@@ -8582,8 +8659,8 @@ dependencies = [
     "rlang",
     "vctrs",
 ]
-sources = ["https://p3m.dev/cran/2024-03-12/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/tidyselect_1.2.1.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/tidyselect_1.2.1-6c88146a.tar.gz"
+sources = ["https://p3m.dev/cran/2024-03-12/src/contrib/tidyselect_1.2.1.tar.gz"]
+target = "src/tidyselect_1.2.1-6c88146a.tar.gz"
 groups = ["main"]
 metadata = { RemoteHash = "169e97ba0bbfbcdf4a80534322751f87a04370310c40e27f04aac6525d45903c" }
 
@@ -9394,19 +9471,20 @@ metadata = { RemoteHash = "4adb4c243f74d811276529e346deaa064bce28dbfbb837208fc85
 
 [[targets.packages]]
 package = "textshaping"
-version = "1.0.5"
-binary = true
-platform = "x86_64-unknown-linux-gnu"
+version = "1.1.0"
+binary = false
+platform = "source"
 dependencies = [
+    "cpp11",
     "stringi",
     "lifecycle",
-    "cpp11",
     "systemfonts",
 ]
-sources = ["https://p3m.dev/cran/2026-11-17/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/textshaping_1.0.5.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/textshaping_1.0.5-6868738f.tar.gz"
+sources = ["https://p3m.dev/cran/2026-11-21/src/contrib/textshaping_1.1.0.tar.gz"]
+target = "src/textshaping_1.1.0-bda0d6ab.tar.gz"
 groups = ["dev"]
-metadata = { RemoteHash = "12209d5535884b8b49bb56de10996cd797f806f44c691eefae2e8eb9786443dd", RemoteLinkingToHashes = "cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4, systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31" }
+system_requirements = "freetype2, harfbuzz, fribidi"
+metadata = { RemoteHash = "2ad296fe15b3ae939c01052a1a43fde19b12091e6ae81bd0413e3d6c73c9f9c7", RemoteLinkingToHashes = "systemfonts@1.3.3=3b84cadc6565e61f43dcdb297796134ca4c386af3d60d42d5450cfb2161a2e31, cpp11@0.5.5=72486beb0605c1229bf3d422cd536224af8dc09bd389a3116f62f4c7705c62f4" }
 
 [[targets.packages]]
 package = "tibble"
@@ -9568,4 +9646,4 @@ sources = ["."]
 target = ""
 groups = ["main"]
 is_project = true
-metadata = { RemoteSha = "fd5c69f91dd33cc735d152d798a64740a1336f58577fcc1cd82b4971c93d2f73", RemoteType = "local", RemoteUrl = "." }
+metadata = { RemoteSha = "b72aab655981f266cc06742dbb38b55d3e311d3b25800ded69b7c4646e5817f4", RemoteType = "local", RemoteUrl = "." }

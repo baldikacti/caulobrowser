@@ -54,6 +54,7 @@ usethis = "*"
 yaml = "*"
 attachment = "*"
 rmarkdown = "*"
+watcher = "*"
 
 [build]
 lazy-data = true
