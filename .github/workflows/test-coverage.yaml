@@ -6,7 +6,6 @@ on:
     paths:
       - 'R/**'
       - 'app.R'
-      - 'DESCRIPTION'
       - 'NAMESPACE'
       - 'inst/**'
       - 'man/**'

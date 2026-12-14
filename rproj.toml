@@ -1,6 +1,6 @@
 [project]
 name = "caulobrowser"
-version = "0.14.0"
+version = "0.15.0"
 type = "package"
 title = "CauloBrowser: A Systems Biology Resource for Caulobacter Crescentus"
 description = '''
@@ -18,29 +18,30 @@ roles = [
 ]
 
 [dependencies]
-DBI = "^1.0.0"
+DBI = ">= 1.0.0"
 R = ">= 4.1.0"
-V8 = "^8.0.0"
-bslib = "^0.12.0"
-config = "^0.3.2"
-duckdb = "^2.0.0"
-ellmer = "^0.5.0"
-ggiraph = "^0.9.0"
-ggplot2 = "^4.0.0"
-ggsql = "^0.5.0"
-glue = "^1.0.0"
-golem = "^1.0.0"
-htmltools = "^0.5.0"
-jsonlite = "^2.0.0"
-magick = "^2.0.0"
-querychat = "^0.4.0"
-reactable = "^0.4.0"
-rsvg = "^2.0.0"
-scales = "^1.0.0"
-shiny = "^1.0.0"
-shinychat = "^0.5.0"
+V8 = ">= 8.0.0"
+bslib = ">= 0.12.0"
+config = ">= 0.3.2"
+duckdb = ">= 2.0.0"
+ellmer = ">= 0.5.0"
+ggiraph = ">= 0.9.0"
+ggplot2 = ">= 4.0.0"
+ggsql = ">= 0.5.0"
+glue = ">= 1.0.0"
+golem = ">= 1.0.0"
+htmltools = ">= 0.5.0"
+jsonlite = ">= 2.0.0"
+magick = ">= 2.0.0"
+querychat = ">= 0.4.0"
+reactable = ">= 0.4.0"
+rsvg = ">= 2.0.0"
+scales = ">= 1.0.0"
+shiny = ">= 1.0.0"
+shinychat = ">= 0.5.0"
 stats = "*"
-JBrowseR = { version = "^0.14.0", git = "https://github.com/gmod/JBrowseR.git", ref = "gmod/JBrowseR" }
+JBrowseR = { version = ">= 0.14.0", git = "https://github.com/gmod/JBrowseR.git", ref = "gmod/JBrowseR" }
+yaml = ">= 2.0.0"
 
 [dependency-groups.dev]
 covr = "*"
@@ -51,9 +52,10 @@ roxygen2 = "*"
 spelling = "*"
 testthat = ">= 3.0.0"
 usethis = "*"
-yaml = "*"
 attachment = "*"
 rmarkdown = "*"
+watcher = "*"
+withr = "*"
 
 [build]
 lazy-data = true

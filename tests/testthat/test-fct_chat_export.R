@@ -25,19 +25,29 @@ test_that("format_chat_transcript renders user turn before assistant turn", {
   txt <- format_chat_transcript(turns = turns)
   expect_true(grepl("What genes are essential?", txt, fixed = TRUE))
   expect_true(grepl("Here they are.", txt, fixed = TRUE))
-  expect_lt(regexpr("## User", txt, fixed = TRUE), regexpr("## Assistant", txt, fixed = TRUE))
+  expect_lt(
+    regexpr("## User", txt, fixed = TRUE),
+    regexpr("## Assistant", txt, fixed = TRUE)
+  )
 })
 
 test_that("format_chat_transcript skips turns with no text content", {
   turns <- list(
     ellmer::Turn(
       role = "assistant",
-      contents = list(ellmer::ContentToolRequest(id = "1", name = "foo", arguments = list()))
+      contents = list(ellmer::ContentToolRequest(
+        id = "1",
+        name = "foo",
+        arguments = list()
+      ))
     )
   )
   txt <- format_chat_transcript(turns = turns)
   expect_true(grepl("No conversation recorded", txt))
-  expect_equal(lengths(regmatches(txt, gregexpr("## Assistant", txt, fixed = TRUE))), 0)
+  expect_equal(
+    lengths(regmatches(txt, gregexpr("## Assistant", txt, fixed = TRUE))),
+    0
+  )
 })
 
 test_that("format_chat_transcript captures the SQL behind a querychat_update_dashboard tool call", {
@@ -48,7 +58,10 @@ test_that("format_chat_transcript captures the SQL behind a querychat_update_das
         ellmer::ContentToolRequest(
           id = "1",
           name = "querychat_update_dashboard",
-          arguments = list(query = "SELECT * FROM genes WHERE essential", title = "Essential genes")
+          arguments = list(
+            query = "SELECT * FROM genes WHERE essential",
+            title = "Essential genes"
+          )
         )
       )
     )
@@ -68,7 +81,10 @@ test_that("format_chat_transcript captures the ggsql behind a querychat_visualiz
         ellmer::ContentToolRequest(
           id = "1",
           name = "querychat_visualize",
-          arguments = list(ggsql = "SELECT gene_id VISUALISE gene_id DRAW bar", title = "Gene counts")
+          arguments = list(
+            ggsql = "SELECT gene_id VISUALISE gene_id DRAW bar",
+            title = "Gene counts"
+          )
         )
       )
     )
@@ -80,13 +96,17 @@ test_that("format_chat_transcript captures the ggsql behind a querychat_visualiz
 
 test_that("format_chat_transcript drops tool-result-only turns entirely", {
   tool_request <- ellmer::ContentToolRequest(
-    id = "1", name = "querychat_update_dashboard",
+    id = "1",
+    name = "querychat_update_dashboard",
     arguments = list(query = "SELECT 1", title = "x")
   )
   turns <- list(
     ellmer::Turn(
       role = "user",
-      contents = list(ellmer::ContentToolResult(value = "ok", request = tool_request))
+      contents = list(ellmer::ContentToolResult(
+        value = "ok",
+        request = tool_request
+      ))
     )
   )
   txt <- format_chat_transcript(turns = turns)
@@ -95,8 +115,15 @@ test_that("format_chat_transcript drops tool-result-only turns entirely", {
 })
 
 test_that("format_chat_transcript adds dashboard title line only when non-blank", {
-  txt_with_title <- format_chat_transcript(turns = list(), title = "Essential genes")
-  expect_true(grepl("**Dashboard title:** Essential genes", txt_with_title, fixed = TRUE))
+  txt_with_title <- format_chat_transcript(
+    turns = list(),
+    title = "Essential genes"
+  )
+  expect_true(grepl(
+    "**Dashboard title:** Essential genes",
+    txt_with_title,
+    fixed = TRUE
+  ))
 
   txt_no_title <- format_chat_transcript(turns = list(), title = "   ")
   expect_false(grepl("Dashboard title", txt_no_title, fixed = TRUE))

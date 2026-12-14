@@ -69,7 +69,7 @@ The app can be launched with Docker without any other dependencies.
 ```bash
 docker run --rm \
   -v ~/Downloads:/output \
-  ghcr.io/baldikacti/caulobrowser:latest \
+  registry.harmonyhpc.io/baldikacti_umass_edu-pub/caulobrowser:latest \
   pelican object get 'osdf:///unity-hpc/caulobrowser/caulobrowser.duckdb?directread' /output
 ```
 
@@ -80,7 +80,7 @@ docker run --rm \
 ```bash
 docker run --rm -p 3838:3838 \
   -v ~/Downloads/caulobrowser.duckdb:/database/caulobrowser.duckdb \
-  ghcr.io/baldikacti/caulobrowser:latest
+  registry.harmonyhpc.io/baldikacti_umass_edu-pub/caulobrowser:latest
 ```
 
 > Open `http://localhost:3838` in your browser.

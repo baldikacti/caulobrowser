@@ -1,28 +1,91 @@
 # https://just.systems
 
-version := `Rscript -e "cat(read.dcf('DESCRIPTION')[,'Version'])"`
+# List available recipes
+default:
+    @just --list
 
-# Clean deployments
-clean:
-    rm -rf deploy
+# ── Development ──────────────────────────────────────────────────────────────
 
-# Compile R package into tar.gz
-build_r: clean
-    mkdir deploy
-    R CMD build .
-    mv caulobrowser_{{version}}.tar.gz deploy/caulobrowser_{{version}}.tar.gz
+# Run the app with hot reload (dev/run_dev.R)
+run:
+    Rscript -e "golem::run_dev()"
 
-# Compile README
+# Regenerate roxygen docs and NAMESPACE
+document:
+    Rscript -e "devtools::document()"
+
+# Format R code with air
+format:
+    air format .
+
+# Install the package locally
+install:
+    Rscript -e "devtools::install(upgrade = 'never')"
+
+# Compile README.md from README.Rmd
 build_readme:
     Rscript -e "devtools::build_readme()"
 
-# Build checks
+# ── Environment (rig) ────────────────────────────────────────────────────────
+
+# Set up the dev environment: resolve rproj.lock and install all deps (incl. dev group)
+env: lock sync
+
+# Resolve dependencies into rproj.lock (extra flags pass through, e.g. -U to upgrade all)
+lock *args:
+    rig proj lock {{args}}
+
+# Install the packages rproj.lock pins into .rvenv (extra flags pass through, e.g. --dry-run)
+sync *args:
+    rig proj sync {{args}}
+
+# Upgrade only the named packages in rproj.lock, then install them
+upgrade +pkgs:
+    rig proj lock {{ prepend("-P ", pkgs) }}
+    rig proj sync
+
+# Copy DESCRIPTION's dependencies and version into rproj.toml, then re-lock
+rig_import:
+    rig proj import -i DESCRIPTION --dependencies --keep-description
+    Rscript -e "v <- read.dcf('DESCRIPTION')[, 'Version']; x <- readLines('rproj.toml'); i <- grep('^version = ', x)[1]; x[i] <- sprintf('version = \"%s\"', v); writeLines(x, 'rproj.toml')"
+    just env
+
+# Show the project's manifest, lockfile and library status
+rig_status:
+    rig proj status
+
+# Fail if rproj.lock, the library or rproj.toml are out of date with each other or the code
+rig_check:
+    rig proj lock --check
+    rig proj sync --check
+    rig proj scan --check
+
+# ── Checks ───────────────────────────────────────────────────────────────────
+
+# Run unit tests
+test:
+    Rscript -e "devtools::test(reporter = 'summary')"
+
+# Open an interactive test coverage report
+coverage:
+    Rscript -e "devtools::test_coverage()"
+
+# Full R CMD check (run before releasing)
 check:
     Rscript -e "devtools::check()"
 
-# Run Unit tests
-test:
-    Rscript -e "devtools::test(reporter = 'summary')"
+# ── Build ────────────────────────────────────────────────────────────────────
+
+# Remove build outputs
+clean:
+    rm -rf deploy .shinychat
+
+# Build the source package tarball into deploy/
+build: clean
+    mkdir -p deploy
+    Rscript -e "devtools::build(path = 'deploy')"
+
+# ── Docker (local) ───────────────────────────────────────────────────────────
 
 # Run the app locally with docker compose (extra flags pass through, e.g. --build)
 run_docker *args:
@@ -32,41 +95,23 @@ run_docker *args:
 stop_docker:
     docker compose --env-file .env down
 
-# Bump version in DESCRIPTION and add a NEWS.md heading (major, minor, patch, dev)
+# ── Release ──────────────────────────────────────────────────────────────────
+
+# Bump version in DESCRIPTION and NEWS.md (major, minor, patch, dev), then sync rproj.toml
 bump which="minor":
     Rscript -e "usethis::use_version('{{which}}')"
+    just rig_import
 
-# Fast-forward main to dev, push main, then tag and push the release
+# Tag vX.Y.Z and publish a GitHub release from NEWS.md (the tag triggers the Docker build)
 release:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    git diff --quiet && git diff --cached --quiet || { echo "Uncommitted changes"; exit 1; }
-    git fetch origin
-    git checkout dev && git merge --ff-only origin/dev
-    git checkout main && git merge --ff-only origin/main && git merge --ff-only dev
-    git push origin main
-    just tag_release
-    git checkout dev
-
-# Tag release from DESCRIPTION version with NEWS.md entry as message
-tag_release:
     #!/usr/bin/env bash
     set -euo pipefail
     [ "$(git branch --show-current)" = "main" ] || { echo "Not on main"; exit 1; }
     git diff --quiet && git diff --cached --quiet || { echo "Uncommitted changes"; exit 1; }
     git fetch origin
     [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "main is not in sync with origin/main"; exit 1; }
-    tag="v{{version}}"
-    if git rev-parse "$tag" >/dev/null 2>&1; then
-        echo "Tag $tag already exists"; exit 1
-    fi
-    msg=$(awk "/^# caulobrowser {{version}}/{found=1; next} found && /^# /{exit} found{print}" NEWS.md | sed '/./,$!d')
-    if [ -z "$msg" ]; then
-        echo "No NEWS.md entry found for {{version}}"; exit 1
-    fi
-    git tag -a "$tag" --cleanup=verbatim -m "caulobrowser {{version}}" -m "$msg"
-    git push origin "$tag"
+    Rscript -e "usethis::use_github_release()"
 
-# Create a new release from the latest tag (Requires gh CLI)
-create_release:
-    gh release create v{{version}} --title "v{{version}}" --notes-from-tag
+# After a release: bump to the next development version (X.Y.Z.9000) and push
+dev_version:
+    Rscript -e "usethis::use_dev_version(push = TRUE)"

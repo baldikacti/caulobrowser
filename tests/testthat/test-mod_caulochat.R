@@ -43,7 +43,12 @@ test_that("UI is chat-first with a results drawer and transcript download", {
   html <- as.character(mod_caulochat_ui(id = "test"))
   qc_id <- make_caulochat_qc()$id
   expect_match(html, paste0("test-", qc_id, "-chat"), fixed = TRUE)
-  for (out in c("test-dt", "test-sql", "test-results_title", "test-download_transcript")) {
+  for (out in c(
+    "test-dt",
+    "test-sql",
+    "test-results_title",
+    "test-download_transcript"
+  )) {
     expect_match(html, out, fixed = TRUE)
   }
 })
