@@ -1,7 +1,7 @@
 Config/rig/note: This file was created by rig, do not edit it manually
 Package: caulobrowser
 Title: CauloBrowser: A Systems Biology Resource for Caulobacter Crescentus
-Version: 0.14.0
+Version: 0.15.0
 Authors@R: person("Berent", "Aldikacti",
     email = "aldikactiberent@gmail.com", role = c("aut", "cre"))
 Description: An interactive Shiny application for browsing and visualizing
