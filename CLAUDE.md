@@ -50,8 +50,21 @@ golem::document_and_reload()   # rebuild docs + reload
 ### justfile shortcuts
 
 Common tasks are wrapped in the [justfile](justfile) (`just` with no args lists them):
-`run`, `document`, `deps`, `format` (air), `install`, `test`, `coverage`, `check`,
+`run`, `document`, `format` (air), `install`, `test`, `coverage`, `check`,
 `build` (tarball into `deploy/`), `build_readme`, `run_docker` / `stop_docker`.
+
+### R environment (rig)
+
+The project library is managed by `rig proj` (`rproj.toml` manifest, `rproj.lock`,
+library in `.rvenv/`). `DESCRIPTION` is the source of truth: after editing it
+(e.g. `usethis::use_package()`, `attachment::att_amend_desc()`), run
+`just rig_import` to copy its dependencies and version into `rproj.toml` and re-lock.
+`just bump` does this automatically.
+
+- `just env` — lock + sync (build the dev environment)
+- `just lock [-U]` / `just sync` — resolve / install; flags pass through
+- `just upgrade pkg1 pkg2` — upgrade only those packages
+- `just rig_status`, `just rig_check` — inspect / verify lock, library and code scan
 
 ## Development workflow
 

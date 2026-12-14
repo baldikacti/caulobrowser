@@ -26,6 +26,40 @@ install:
 build_readme:
     Rscript -e "devtools::build_readme()"
 
+# ── Environment (rig) ────────────────────────────────────────────────────────
+
+# Set up the dev environment: resolve rproj.lock and install all deps (incl. dev group)
+env: lock sync
+
+# Resolve dependencies into rproj.lock (extra flags pass through, e.g. -U to upgrade all)
+lock *args:
+    rig proj lock {{args}}
+
+# Install the packages rproj.lock pins into .rvenv (extra flags pass through, e.g. --dry-run)
+sync *args:
+    rig proj sync {{args}}
+
+# Upgrade only the named packages in rproj.lock, then install them
+upgrade +pkgs:
+    rig proj lock {{ prepend("-P ", pkgs) }}
+    rig proj sync
+
+# Copy DESCRIPTION's dependencies and version into rproj.toml, then re-lock
+rig_import:
+    rig proj import -i DESCRIPTION --dependencies --keep-description
+    Rscript -e "v <- read.dcf('DESCRIPTION')[, 'Version']; x <- readLines('rproj.toml'); i <- grep('^version = ', x)[1]; x[i] <- sprintf('version = \"%s\"', v); writeLines(x, 'rproj.toml')"
+    just env
+
+# Show the project's manifest, lockfile and library status
+rig_status:
+    rig proj status
+
+# Fail if rproj.lock, the library or rproj.toml are out of date with each other or the code
+rig_check:
+    rig proj lock --check
+    rig proj sync --check
+    rig proj scan --check
+
 # ── Checks ───────────────────────────────────────────────────────────────────
 
 # Run unit tests
@@ -63,9 +97,10 @@ stop_docker:
 
 # ── Release ──────────────────────────────────────────────────────────────────
 
-# Bump version in DESCRIPTION and add a NEWS.md heading (major, minor, patch, dev)
+# Bump version in DESCRIPTION and NEWS.md (major, minor, patch, dev), then sync rproj.toml
 bump which="minor":
     Rscript -e "usethis::use_version('{{which}}')"
+    just rig_import
 
 # Tag vX.Y.Z and publish a GitHub release from NEWS.md (the tag triggers the Docker build)
 release:
