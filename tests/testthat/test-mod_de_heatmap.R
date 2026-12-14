@@ -204,6 +204,10 @@ testServer(
     db_con = shiny::reactiveVal(NULL)
   ),
   {
-    expect_false(any(grepl("dnaA", output$essential_warning$html, fixed = TRUE)))
+    expect_false(any(grepl(
+      "dnaA",
+      output$essential_warning$html,
+      fixed = TRUE
+    )))
   }
 )

@@ -47,7 +47,11 @@ mod_overview_table_server <- function(id, gene_results, db_con) {
         function(x) {
           notes <- essential_notes(x)
           # Keep NA (not "") for missing: "" cells are styled as section headers
-          if (length(notes) == 0) NA_character_ else paste(notes, collapse = "; ")
+          if (length(notes) == 0) {
+            NA_character_
+          } else {
+            paste(notes, collapse = "; ")
+          }
         },
         character(1),
         USE.NAMES = FALSE
