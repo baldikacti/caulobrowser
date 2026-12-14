@@ -15,14 +15,23 @@ format_chat_content_item <- function(item) {
   }
   if (inherits(item, "ellmer::ContentToolRequest")) {
     args <- item@arguments
-    return(switch(item@name,
+    return(switch(
+      item@name,
       querychat_update_dashboard = paste0(
-        "**Query:** ", args$title %||% "(untitled)", "\n\n",
-        "```sql\n", trimws(args$query %||% ""), "\n```"
+        "**Query:** ",
+        args$title %||% "(untitled)",
+        "\n\n",
+        "```sql\n",
+        trimws(args$query %||% ""),
+        "\n```"
       ),
       querychat_visualize = paste0(
-        "**Visualization:** ", args$title %||% "(untitled)", "\n\n",
-        "```\n", trimws(args$ggsql %||% ""), "\n```"
+        "**Visualization:** ",
+        args$title %||% "(untitled)",
+        "\n\n",
+        "```\n",
+        trimws(args$ggsql %||% ""),
+        "\n```"
       ),
       querychat_reset_dashboard = "_Reset dashboard._",
       ""
@@ -42,15 +51,20 @@ format_chat_content_item <- function(item) {
 #'
 #' @return single character string, the full markdown transcript
 #' @noRd
-format_chat_transcript <- function(turns = list(),
-                                    greeting = NULL,
-                                    title = NULL,
-                                    exported_at = Sys.time()) {
+format_chat_transcript <- function(
+  turns = list(),
+  greeting = NULL,
+  title = NULL,
+  exported_at = Sys.time()
+) {
   header <- "# CauloChat Transcript"
   if (nzchar(trimws(title %||% ""))) {
     header <- c(header, paste0("**Dashboard title:** ", title))
   }
-  header <- c(header, paste0("**Exported:** ", format(exported_at, "%Y-%m-%d %H:%M:%S")))
+  header <- c(
+    header,
+    paste0("**Exported:** ", format(exported_at, "%Y-%m-%d %H:%M:%S"))
+  )
 
   sections <- character(0)
   if (nzchar(trimws(greeting %||% ""))) {
@@ -60,8 +74,11 @@ format_chat_transcript <- function(turns = list(),
   for (turn in turns) {
     pieces <- vapply(turn@contents, format_chat_content_item, character(1))
     text <- trimws(paste(pieces[nzchar(pieces)], collapse = "\n\n"))
-    if (!nzchar(text)) next
-    role_header <- switch(turn@role,
+    if (!nzchar(text)) {
+      next
+    }
+    role_header <- switch(
+      turn@role,
       user = "## User",
       assistant = "## Assistant",
       system = "## System",

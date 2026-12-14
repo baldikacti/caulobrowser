@@ -91,8 +91,16 @@ testServer(
     row <- df[df$Category == "Localization", ]
     expect_equal(nrow(row), 1)
     loc <- unlist(row[-1])
-    expect_true(any(grepl("<b>C-term mCherry fusion:</b> Pole", loc, fixed = TRUE)))
-    expect_true(any(grepl("https://doi.org/10.1073/pnas.0901781106", loc, fixed = TRUE)))
+    expect_true(any(grepl(
+      "<b>C-term mCherry fusion:</b> Pole",
+      loc,
+      fixed = TRUE
+    )))
+    expect_true(any(grepl(
+      "https://doi.org/10.1073/pnas.0901781106",
+      loc,
+      fixed = TRUE
+    )))
     expect_true(any(is.na(loc)))
   }
 )

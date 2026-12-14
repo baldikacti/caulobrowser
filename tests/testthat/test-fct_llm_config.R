@@ -92,7 +92,11 @@ test_that("an unknown provider errors and lists the valid ones", {
 
 test_that("common providers build without network access", {
   cases <- list(
-    list(provider = "openai_compatible", model = "m1", base_url = "http://127.0.0.1:9/v1"),
+    list(
+      provider = "openai_compatible",
+      model = "m1",
+      base_url = "http://127.0.0.1:9/v1"
+    ),
     list(provider = "anthropic", model = "claude-test"),
     list(provider = "openai", model = "gpt-test")
   )

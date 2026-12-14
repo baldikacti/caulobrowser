@@ -110,10 +110,17 @@ format_localisome <- function(x) {
         ext_link(htmltools::htmlEscape(t$image, attribute = TRUE), "image")
       },
       if (!is.null(t$citation)) {
-        ext_link(htmltools::htmlEscape(t$citation, attribute = TRUE), "citation")
+        ext_link(
+          htmltools::htmlEscape(t$citation, attribute = TRUE),
+          "citation"
+        )
       }
     )
-    links <- if (length(links) == 0) "" else sprintf(" (%s)", paste(links, collapse = ", "))
+    links <- if (length(links) == 0) {
+      ""
+    } else {
+      sprintf(" (%s)", paste(links, collapse = ", "))
+    }
     sprintf("<b>%s:</b> %s%s", termini[[term]], txt, links)
   })
   parts <- Filter(Negate(is.null), parts)

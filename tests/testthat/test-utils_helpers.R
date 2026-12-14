@@ -53,7 +53,10 @@ test_that("na_or returns custom fallback when provided", {
 })
 
 test_that("na_or with md = TRUE renders a markdown link as an anchor", {
-  result <- as.character(na_or("See [the paper](https://example.com).", md = TRUE))
+  result <- as.character(na_or(
+    "See [the paper](https://example.com).",
+    md = TRUE
+  ))
   expect_match(
     result,
     '<a href="https://example.com">the paper</a>',
@@ -140,8 +143,14 @@ test_that("opt_link returns a link string when val is present", {
 
 # ── format_localisome ─────────────────────────────────────────────────────────
 
-loc_json <- function(cl = NULL, ci = NULL, nl = NULL, ni = NULL,
-                     cc = NULL, nc = NULL) {
+loc_json <- function(
+  cl = NULL,
+  ci = NULL,
+  nl = NULL,
+  ni = NULL,
+  cc = NULL,
+  nc = NULL
+) {
   jsonlite::toJSON(
     list(
       cterm = list(localization = cl, image = ci, citation = cc),
@@ -159,18 +168,35 @@ test_that("format_localisome returns NA for genes not in the screen", {
 
 test_that("format_localisome shows both fusions with image links", {
   result <- format_localisome(loc_json(
-    "Middle OR Pole", "https://example.com/c.php?id=CC0012",
-    "Pole", "https://example.com/n.php?id=CC0012"
+    "Middle OR Pole",
+    "https://example.com/c.php?id=CC0012",
+    "Pole",
+    "https://example.com/n.php?id=CC0012"
   ))
-  expect_match(result, "<b>C-term mCherry fusion:</b> Middle OR Pole", fixed = TRUE)
+  expect_match(
+    result,
+    "<b>C-term mCherry fusion:</b> Middle OR Pole",
+    fixed = TRUE
+  )
   expect_match(result, "<b>N-term mCherry fusion:</b> Pole", fixed = TRUE)
-  expect_match(result, 'href="https://example.com/c.php?id=CC0012"', fixed = TRUE)
-  expect_match(result, 'href="https://example.com/n.php?id=CC0012"', fixed = TRUE)
+  expect_match(
+    result,
+    'href="https://example.com/c.php?id=CC0012"',
+    fixed = TRUE
+  )
+  expect_match(
+    result,
+    'href="https://example.com/n.php?id=CC0012"',
+    fixed = TRUE
+  )
   expect_match(result, "<br>", fixed = TRUE)
 })
 
 test_that("format_localisome omits a fusion with no annotation or image", {
-  result <- format_localisome(loc_json("Central - Focus", "https://example.com/c"))
+  result <- format_localisome(loc_json(
+    "Central - Focus",
+    "https://example.com/c"
+  ))
   expect_match(result, "C-term", fixed = TRUE)
   expect_no_match(result, "N-term", fixed = TRUE)
   expect_no_match(result, "<br>", fixed = TRUE)
@@ -178,7 +204,11 @@ test_that("format_localisome omits a fusion with no annotation or image", {
 
 test_that("format_localisome keeps an image that has no annotation", {
   result <- format_localisome(loc_json(ni = "https://example.com/n"))
-  expect_match(result, "<b>N-term mCherry fusion:</b> <i>not annotated</i>", fixed = TRUE)
+  expect_match(
+    result,
+    "<b>N-term mCherry fusion:</b> <i>not annotated</i>",
+    fixed = TRUE
+  )
   expect_match(result, 'href="https://example.com/n"', fixed = TRUE)
 })
 
@@ -190,14 +220,19 @@ test_that("format_localisome keeps an annotation that has no image", {
 test_that("format_localisome links the citation DOI after the image", {
   doi <- "https://doi.org/10.1073/pnas.0901781106"
   result <- format_localisome(loc_json(
-    cl = "Pole", ci = "https://example.com/c", cc = doi, nc = doi
+    cl = "Pole",
+    ci = "https://example.com/c",
+    cc = doi,
+    nc = doi
   ))
   expect_equal(
     result,
     paste0(
       '<b>C-term mCherry fusion:</b> Pole (',
       '<a href="https://example.com/c" target="_blank">image</a>, ',
-      '<a href="', doi, '" target="_blank">citation</a>)'
+      '<a href="',
+      doi,
+      '" target="_blank">citation</a>)'
     )
   )
 })
@@ -209,7 +244,9 @@ test_that("format_localisome links the citation when there is no image", {
     result,
     paste0(
       '<b>C-term mCherry fusion:</b> Stalk (',
-      '<a href="', doi, '" target="_blank">citation</a>)'
+      '<a href="',
+      doi,
+      '" target="_blank">citation</a>)'
     )
   )
 })

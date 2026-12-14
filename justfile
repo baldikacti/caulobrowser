@@ -14,10 +14,6 @@ run:
 document:
     Rscript -e "devtools::document()"
 
-# Sync DESCRIPTION Imports with the packages used in the code
-deps:
-    Rscript -e "attachment::att_amend_desc()"
-
 # Format R code with air
 format:
     air format .
@@ -48,7 +44,7 @@ check:
 
 # Remove build outputs
 clean:
-    rm -rf deploy
+    rm -rf deploy .shinychat
 
 # Build the source package tarball into deploy/
 build: clean
